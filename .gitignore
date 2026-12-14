@@ -1,0 +1,6 @@
+target/
+node_modules/
+.DS_Store
+# never commit wallet keypairs
+id.json
+*.keypair.json

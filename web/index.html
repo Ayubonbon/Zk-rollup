@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Matching Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>How an order gets matched</h1>
+    <p>Place a buy or sell order and watch it travel through the engine, step by step.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Place an order</h2>
+      <form id="order-form">
+        <input id="trader" placeholder="Your name (optional)">
+        <select id="side">
+          <option value="BUY">BUY</option>
+          <option value="SELL">SELL</option>
+        </select>
+        <input id="price" type="number" step="1" min="1" placeholder="Price">
+        <input id="qty" type="number" step="1" min="1" placeholder="Quantity">
+        <button id="place-btn" type="submit">Place order</button>
+      </form>
+      <div class="buttons">
+        <button id="example-btn" type="button" class="ghost">Load example order book</button>
+        <button id="reset-btn" type="button" class="ghost">Clear everything</button>
+      </div>
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. What happens to it</h2>
+      <ol id="pipeline" class="pipeline">
+        <li>Order created</li>
+        <li>Validated</li>
+        <li>Checked against the book</li>
+        <li>Matched or queued</li>
+        <li>State fingerprint updated</li>
+      </ol>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2 class="buy">Bids (buyers waiting)</h2>
+        <table><thead><tr><th>Order</th><th>Trader</th><th>Qty</th><th>Price</th></tr></thead><tbody id="bids-body"></tbody></table>
+      </div>
+      <div class="card">
+        <h2 class="sell">Asks (sellers waiting)</h2>
+        <table><thead><tr><th>Order</th><th>Trader</th><th>Qty</th><th>Price</th></tr></thead><tbody id="asks-body"></tbody></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Completed trades</h2>
+      <table><thead><tr><th>#</th><th>Buyer</th><th>Seller</th><th>Qty</th><th>Price</th><th>Time</th></tr></thead><tbody id="trades-body"></tbody></table>
+    </section>
+
+    <section class="card">
+      <h2>State fingerprint</h2>
+      <p class="note">A hash of the whole order book. It changes whenever the book changes. This is the value a blockchain would store.</p>
+      <p>Before: <code id="prev-fp">-</code></p>
+      <p>After: <code id="fp">-</code></p>
+    </section>
+
+    <section class="card note">
+      <h2>Matching rules</h2>
+      <p>A BUY matches the cheapest SELL if the sell price is at or below the buy price. A SELL matches the highest BUY if the buy price is at or above the sell price. The trade happens at the price of the order that was already waiting. Earlier orders at the same price go first. Anything left over waits in the book.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

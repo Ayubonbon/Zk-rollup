@@ -1,0 +1,8 @@
+[package]
+name = "matching-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic order-matching engine with balances (deposit, reserve, settle)"
+
+[dependencies]
+sha2 = "0.10"
